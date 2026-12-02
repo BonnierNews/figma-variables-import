@@ -179,9 +179,8 @@ export function getVariableValueForMode(
   const ext = collection as LocalVariableCollection & FigmaCollectionExtras;
 
   if (ext.isExtension && ext.variableOverrides) {
-    const overrides = ext.variableOverrides[variable.id];
-    if (overrides && overrides[modeId]) {
-      const overrideValue = overrides[modeId];
+    const overrideValue = ext.variableOverrides[variable.id]?.[modeId];
+    if (overrideValue !== undefined && overrideValue !== null) {
       if (typeof overrideValue === "object" && overrideValue !== null) {
         if (isVariableExpression(overrideValue)) {
           return hexFromVariableExpression(overrideValue, modeId, variables);
@@ -196,7 +195,7 @@ export function getVariableValueForMode(
         } else if ("r" in overrideValue) {
           return rgbToHex(overrideValue as RGBA);
         }
-      } else if (overrideValue !== null && overrideValue !== undefined) {
+      } else {
         return overrideValue as string | number | boolean;
       }
     }
